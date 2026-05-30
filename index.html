@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶道俱乐部管理系统</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍵 茶道俱乐部管理系统</h1>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="students">学员档案</button>
+                <button class="tab-btn" data-tab="tastings">品鉴记录</button>
+                <button class="tab-btn" data-tab="promotions">晋升记录</button>
+                <button class="tab-btn" data-tab="stats">统计分析</button>
+            </div>
+        </header>
+
+        <section id="students" class="tab-content active">
+            <div class="card">
+                <h2>添加学员</h2>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>昵称</label>
+                            <input type="text" id="nickname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>入门日期</label>
+                            <input type="date" id="joinDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>当前级别</label>
+                            <select id="currentLevel">
+                                <option value="初学">初学</option>
+                                <option value="入门">入门</option>
+                                <option value="进阶">进阶</option>
+                                <option value="中级">中级</option>
+                                <option value="高级">高级</option>
+                                <option value="茶师">茶师</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">添加学员</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>学员列表</h2>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>昵称</th>
+                                <th>入门日期</th>
+                                <th>当前级别</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tastings" class="tab-content">
+            <div class="card">
+                <h2>添加品鉴记录</h2>
+                <form id="tastingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>学员</label>
+                            <select id="tastingStudent" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>茶品名称</label>
+                            <input type="text" id="teaName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>茶类</label>
+                            <select id="teaType" required>
+                                <option value="绿茶">绿茶</option>
+                                <option value="白茶">白茶</option>
+                                <option value="黄茶">黄茶</option>
+                                <option value="乌龙">乌龙</option>
+                                <option value="红茶">红茶</option>
+                                <option value="黑茶">黑茶</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>产地</label>
+                            <input type="text" id="origin">
+                        </div>
+                        <div class="form-group">
+                            <label>冲泡次数</label>
+                            <input type="number" id="brewCount" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>品鉴日期</label>
+                            <input type="date" id="tastingDate">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>香气 (1-5分)</label>
+                            <input type="number" id="aromaScore" min="1" max="5" value="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label>汤色 (1-5分)</label>
+                            <input type="number" id="colorScore" min="1" max="5" value="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label>滋味 (1-5分)</label>
+                            <input type="number" id="tasteScore" min="1" max="5" value="3" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>备注</label>
+                        <textarea id="remark" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">添加记录</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>品鉴记录列表</h2>
+                <div class="table-container">
+                    <table id="tastingsTable">
+                        <thead>
+                            <tr>
+                                <th>学员</th>
+                                <th>茶品</th>
+                                <th>茶类</th>
+                                <th>产地</th>
+                                <th>冲泡</th>
+                                <th>香气</th>
+                                <th>汤色</th>
+                                <th>滋味</th>
+                                <th>日期</th>
+                                <th>备注</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="promotions" class="tab-content">
+            <div class="card">
+                <h2>添加晋升记录</h2>
+                <form id="promotionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>学员</label>
+                            <select id="promotionStudent" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>晋升到级别</label>
+                            <select id="promotionLevel" required>
+                                <option value="初学">初学</option>
+                                <option value="入门">入门</option>
+                                <option value="进阶">进阶</option>
+                                <option value="中级">中级</option>
+                                <option value="高级">高级</option>
+                                <option value="茶师">茶师</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>评定老师</label>
+                            <input type="text" id="teacher" required>
+                        </div>
+                        <div class="form-group">
+                            <label>日期</label>
+                            <input type="date" id="promotionDate" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">添加晋升记录</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>晋升记录列表</h2>
+                <div class="table-container">
+                    <table id="promotionsTable">
+                        <thead>
+                            <tr>
+                                <th>学员</th>
+                                <th>晋升到级别</th>
+                                <th>评定老师</th>
+                                <th>日期</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="tab-content">
+            <div class="card">
+                <h2>本月品鉴茶品数量排行</h2>
+                <div id="monthlyRanking" class="ranking-container"></div>
+            </div>
+
+            <div class="card">
+                <h2>茶类平均评分统计</h2>
+                <div class="form-group">
+                    <label>选择茶类</label>
+                    <select id="statsTeaType">
+                        <option value="">全部茶类</option>
+                        <option value="绿茶">绿茶</option>
+                        <option value="白茶">白茶</option>
+                        <option value="黄茶">黄茶</option>
+                        <option value="乌龙">乌龙</option>
+                        <option value="红茶">红茶</option>
+                        <option value="黑茶">黑茶</option>
+                    </select>
+                </div>
+                <div id="teaTypeStats" class="stats-container"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
